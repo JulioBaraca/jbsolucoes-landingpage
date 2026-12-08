@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { site, contact } from '../data/site';
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organizacao`,
+      name: site.name,
+      url: site.url,
+      logo: new URL('/brand/jb-monograma.svg', site.url).href,
+      description: site.description,
+      email: contact.email,
+      founder: { '@id': `${site.url}/#fundador` },
+      sameAs: [contact.linkedinUrl],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#fundador`,
+      name: 'Julio Cesar Baraca Junior',
+      jobTitle: 'Fundador e CEO',
+      worksFor: { '@id': `${site.url}/#organizacao` },
+      email: `mailto:${contact.email}`,
+      sameAs: [contact.linkedinUrl],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#site`,
+      url: site.url,
+      name: site.name,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${site.url}/#organizacao` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#040507" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="JB Soluções" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JB Soluções — painel com os produtos da empresa" />
+    <meta property="og:locale" content={site.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

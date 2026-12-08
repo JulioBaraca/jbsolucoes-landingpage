@@ -1,0 +1,200 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+---
+
+<header class="hdr" data-header>
+  <div class="hdr-inner">
+    <a class="hdr-brand" href="#topo" aria-label="JB Soluções, voltar ao início">
+      <Logo variant="white" withName size={22} />
+    </a>
+
+    <nav class="hdr-nav" aria-label="Principal">
+      <ul>
+        {
+          nav.slice(0, 4).map((item) => (
+            <li>
+              <a href={item.href} data-nav-link>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <p class="hdr-clock tnum">
+      <span class="lamp" data-state="ativo" aria-hidden="true"></span>
+      <span>Brasília</span>
+      <time data-clock>--:--</time>
+    </p>
+
+    <a class="btn btn--white hdr-cta" href="#contato">Contato</a>
+
+    <button class="hdr-toggle" type="button" aria-expanded="false" aria-controls="menu-movel" data-menu-toggle>
+      <span class="sr-only" data-menu-label>Abrir menu</span>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+    </button>
+  </div>
+
+  <div class="hdr-sheet" id="menu-movel" hidden data-menu>
+    <nav aria-label="Menu">
+      <ol>
+        {
+          nav.map((item, i) => (
+            <li>
+              <a href={item.href} data-menu-link>
+                <span class="tnum sheet-idx" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: var(--ground);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .hdr.is-scrolled {
+    border-bottom-color: var(--rule);
+  }
+  .hdr-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: var(--header-h);
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .hdr-brand {
+    text-decoration: none;
+    color: var(--white);
+    margin-right: auto;
+    padding-block: 8px;
+  }
+  .hdr-nav ul {
+    display: flex;
+    gap: 4px;
+  }
+  .hdr-nav a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: color 0.2s;
+  }
+  .hdr-nav a:hover,
+  .hdr-nav a[aria-current='true'] {
+    color: var(--white);
+  }
+  .hdr-nav a[aria-current='true'] {
+    box-shadow: inset 0 -2px 0 var(--jb-sky);
+  }
+  .hdr-clock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+    padding-left: 24px;
+    border-left: 1px solid var(--rule);
+  }
+  .hdr-clock time {
+    color: var(--white);
+    font-weight: 700;
+    min-width: 5ch;
+  }
+  .hdr-cta {
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 0.9375rem;
+  }
+  .hdr-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    margin-right: -12px;
+    place-items: center;
+    background: none;
+    border: 0;
+    color: var(--white);
+    cursor: pointer;
+  }
+  .hdr-toggle :global(.i-close) {
+    display: none;
+  }
+  .hdr-toggle[aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+  .hdr-toggle[aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+
+  .hdr-sheet {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: var(--ground);
+    padding: 24px var(--gutter) 40px;
+    overflow-y: auto;
+  }
+  .hdr-sheet ol {
+    border-top: 1px solid var(--rule);
+  }
+  .hdr-sheet a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0;
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sheet-idx {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 1080px) {
+    .hdr-nav {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .hdr-cta {
+      display: none;
+    }
+    .hdr-toggle {
+      display: grid;
+    }
+    .hdr-clock {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  @media (max-width: 380px) {
+    .hdr-clock span:not(.lamp) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T04:26:49+00:00",
+  "title": "Design System: JB Soluções",
+  "extensions": {
+    "colorMeta": {
+      "jb-blue": {
+        "role": "primary",
+        "displayName": "Azul JB",
+        "canonical": "oklch(43.7% 0.171 259)",
+        "tonalRamp": [
+          "oklch(15% 0.047 259)",
+          "oklch(26% 0.082 259)",
+          "oklch(38% 0.118 259)",
+          "oklch(49% 0.153 259)",
+          "oklch(61% 0.153 259)",
+          "oklch(72% 0.118 259)",
+          "oklch(84% 0.082 259)",
+          "oklch(95% 0.047 259)"
+        ]
+      },
+      "jb-sky": {
+        "role": "secondary",
+        "displayName": "Azul Lâmpada",
+        "canonical": "oklch(68.8% 0.173 246)",
+        "tonalRamp": [
+          "oklch(15% 0.047 246)",
+          "oklch(26% 0.083 246)",
+          "oklch(38% 0.119 246)",
+          "oklch(49% 0.155 246)",
+          "oklch(61% 0.155 246)",
+          "oklch(72% 0.119 246)",
+          "oklch(84% 0.083 246)",
+          "oklch(95% 0.047 246)"
+        ]
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Preto Oficial",
+        "canonical": "oklch(0.0% 0.000 250)",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(26% 0.000 250)",
+          "oklch(38% 0.000 250)",
+          "oklch(49% 0.000 250)",
+          "oklch(61% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco Oficial",
+        "canonical": "oklch(100.0% 0.000 250)",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(26% 0.000 250)",
+          "oklch(38% 0.000 250)",
+          "oklch(49% 0.000 250)",
+          "oklch(61% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Chão do Painel",
+        "canonical": "oklch(11.4% 0.007 261)",
+        "tonalRamp": [
+          "oklch(15% 0.004 261)",
+          "oklch(26% 0.004 261)",
+          "oklch(38% 0.005 261)",
+          "oklch(49% 0.006 261)",
+          "oklch(61% 0.006 261)",
+          "oklch(72% 0.005 261)",
+          "oklch(84% 0.004 261)",
+          "oklch(95% 0.004 261)"
+        ]
+      },
+      "cell": {
+        "role": "neutral",
+        "displayName": "Célula",
+        "canonical": "oklch(17.7% 0.013 264)",
+        "tonalRamp": [
+          "oklch(15% 0.004 264)",
+          "oklch(26% 0.006 264)",
+          "oklch(38% 0.009 264)",
+          "oklch(49% 0.012 264)",
+          "oklch(61% 0.012 264)",
+          "oklch(72% 0.009 264)",
+          "oklch(84% 0.006 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "cell-top": {
+        "role": "neutral",
+        "displayName": "Topo da Célula",
+        "canonical": "oklch(20.0% 0.017 264)",
+        "tonalRamp": [
+          "oklch(15% 0.005 264)",
+          "oklch(26% 0.008 264)",
+          "oklch(38% 0.012 264)",
+          "oklch(49% 0.015 264)",
+          "oklch(61% 0.015 264)",
+          "oklch(72% 0.012 264)",
+          "oklch(84% 0.008 264)",
+          "oklch(95% 0.005 264)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Régua",
+        "canonical": "oklch(25.1% 0.021 261)",
+        "tonalRamp": [
+          "oklch(15% 0.006 261)",
+          "oklch(26% 0.010 261)",
+          "oklch(38% 0.014 261)",
+          "oklch(49% 0.019 261)",
+          "oklch(61% 0.019 261)",
+          "oklch(72% 0.014 261)",
+          "oklch(84% 0.010 261)",
+          "oklch(95% 0.006 261)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(100.0% 0.000 250)",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(26% 0.000 250)",
+          "oklch(38% 0.000 250)",
+          "oklch(49% 0.000 250)",
+          "oklch(61% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta Secundária",
+        "canonical": "oklch(81.4% 0.023 257)",
+        "tonalRamp": [
+          "oklch(15% 0.006 257)",
+          "oklch(26% 0.011 257)",
+          "oklch(38% 0.016 257)",
+          "oklch(49% 0.020 257)",
+          "oklch(61% 0.020 257)",
+          "oklch(72% 0.016 257)",
+          "oklch(84% 0.011 257)",
+          "oklch(95% 0.006 257)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Tinta Terciária",
+        "canonical": "oklch(66.7% 0.028 259)",
+        "tonalRamp": [
+          "oklch(15% 0.008 259)",
+          "oklch(26% 0.014 259)",
+          "oklch(38% 0.019 259)",
+          "oklch(49% 0.025 259)",
+          "oklch(61% 0.025 259)",
+          "oklch(72% 0.019 259)",
+          "oklch(84% 0.014 259)",
+          "oklch(95% 0.008 259)"
+        ]
+      },
+      "ice": {
+        "role": "neutral",
+        "displayName": "Gelo",
+        "canonical": "oklch(92.7% 0.029 258)",
+        "tonalRamp": [
+          "oklch(15% 0.008 258)",
+          "oklch(26% 0.014 258)",
+          "oklch(38% 0.020 258)",
+          "oklch(49% 0.026 258)",
+          "oklch(61% 0.026 258)",
+          "oklch(72% 0.020 258)",
+          "oklch(84% 0.014 258)",
+          "oklch(95% 0.008 258)"
+        ]
+      },
+      "blue-cell": {
+        "role": "primary",
+        "displayName": "Célula Azul",
+        "canonical": "oklch(39.1% 0.151 259)",
+        "tonalRamp": [
+          "oklch(15% 0.041 259)",
+          "oklch(26% 0.073 259)",
+          "oklch(38% 0.104 259)",
+          "oklch(49% 0.136 259)",
+          "oklch(61% 0.136 259)",
+          "oklch(72% 0.104 259)",
+          "oklch(84% 0.073 259)",
+          "oklch(95% 0.041 259)"
+        ]
+      },
+      "blue-cell-top": {
+        "role": "primary",
+        "displayName": "Topo da Célula Azul",
+        "canonical": "oklch(42.0% 0.156 259)",
+        "tonalRamp": [
+          "oklch(15% 0.043 259)",
+          "oklch(26% 0.075 259)",
+          "oklch(38% 0.107 259)",
+          "oklch(49% 0.140 259)",
+          "oklch(61% 0.140 259)",
+          "oklch(72% 0.107 259)",
+          "oklch(84% 0.075 259)",
+          "oklch(95% 0.043 259)"
+        ]
+      },
+      "blue-rule": {
+        "role": "primary",
+        "displayName": "Régua Azul",
+        "canonical": "oklch(52.5% 0.152 258)",
+        "tonalRamp": [
+          "oklch(15% 0.041 258)",
+          "oklch(26% 0.073 258)",
+          "oklch(38% 0.105 258)",
+          "oklch(49% 0.136 258)",
+          "oklch(61% 0.136 258)",
+          "oklch(72% 0.105 258)",
+          "oklch(84% 0.073 258)",
+          "oklch(95% 0.041 258)"
+        ]
+      },
+      "blue-ink-2": {
+        "role": "primary",
+        "displayName": "Tinta Azul Clara",
+        "canonical": "oklch(91.7% 0.040 258)",
+        "tonalRamp": [
+          "oklch(15% 0.011 258)",
+          "oklch(26% 0.019 258)",
+          "oklch(38% 0.028 258)",
+          "oklch(49% 0.036 258)",
+          "oklch(61% 0.036 258)",
+          "oklch(72% 0.028 258)",
+          "oklch(84% 0.019 258)",
+          "oklch(95% 0.011 258)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "oklch(100.0% 0.000 250)",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(26% 0.000 250)",
+          "oklch(38% 0.000 250)",
+          "oklch(49% 0.000 250)",
+          "oklch(61% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Tinta do Papel",
+        "canonical": "oklch(0.0% 0.000 250)",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(26% 0.000 250)",
+          "oklch(38% 0.000 250)",
+          "oklch(49% 0.000 250)",
+          "oklch(61% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ]
+      },
+      "paper-ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta Secundária do Papel",
+        "canonical": "oklch(38.2% 0.028 263)",
+        "tonalRamp": [
+          "oklch(15% 0.008 263)",
+          "oklch(26% 0.013 263)",
+          "oklch(38% 0.019 263)",
+          "oklch(49% 0.025 263)",
+          "oklch(61% 0.025 263)",
+          "oklch(72% 0.019 263)",
+          "oklch(84% 0.013 263)",
+          "oklch(95% 0.008 263)"
+        ]
+      },
+      "paper-rule": {
+        "role": "neutral",
+        "displayName": "Régua do Papel",
+        "canonical": "oklch(91.7% 0.012 260)",
+        "tonalRamp": [
+          "oklch(15% 0.004 260)",
+          "oklch(26% 0.006 260)",
+          "oklch(38% 0.008 260)",
+          "oklch(49% 0.011 260)",
+          "oklch(61% 0.011 260)",
+          "oklch(72% 0.008 260)",
+          "oklch(84% 0.006 260)",
+          "oklch(95% 0.004 260)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos de seção de largura total (Produtos, Vamos conversar.)."
+      },
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Linha de abertura acima da palavra em células."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção padrão e nomes grandes."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Declaração editorial que acende com a rolagem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de linhas de lista."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Título curto de seção com régua encostada."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Frases de apoio, 34–46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Metadados, legendas, rodapé."
+      },
+      "status": {
+        "displayName": "Status",
+        "purpose": "Texto ao lado da lâmpada, caixa-alta."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Cabeçalho de coluna e rótulo de linha; nunca sobretítulo."
+      },
+      "flap": {
+        "displayName": "Flap",
+        "purpose": "Caractere da célula; tamanho deriva da largura da célula."
+      }
+    },
+    "scopedPalettes": [
+      {
+        "name": "caderlink-island",
+        "scope": "Seção do CaderLink (#caderlink)",
+        "colors": {
+          "cl-deep": "#173b36",
+          "cl-green": "#146d62",
+          "cl-mint": "#a6e3cb",
+          "cl-ink-2": "#c3dcd4",
+          "cl-rule": "#2c5650",
+          "cl-mint-hover": "#c4eedc",
+          "cl-btn-ink": "#0f2c28"
+        },
+        "purpose": "Ilha de produto: a seção assume a marca do produto; não usar fora dela."
+      }
+    ],
+    "shadows": [],
+    "strokes": [
+      {
+        "name": "nav-active",
+        "value": "inset 0 -2px 0 var(--jb-sky)",
+        "purpose": "Sublinhado da navegação ativa (traço, não elevação)."
+      },
+      {
+        "name": "lamp-hollow",
+        "value": "inset 0 0 0 1.5px var(--ink-3)",
+        "purpose": "Lâmpada vazada, estado em concepção."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--jb-sky); outline-offset: 3px",
+        "purpose": "Foco padrão; em campo azul e papel usa currentColor."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transições de estado (hover, cor, seta) de 0.2–0.45s."
+      },
+      {
+        "name": "flap-step",
+        "value": "45–60ms por plaqueta, 30–50ms entre células, 6–9 plaquetas no máximo, scaleY 0.12→1 power2.out",
+        "purpose": "Virada de caracteres nas células."
+      },
+      {
+        "name": "flap-hold",
+        "value": "420ms",
+        "purpose": "Pausa entre palavras no ciclo do título."
+      },
+      {
+        "name": "lamp-blink",
+        "value": "2.4s steps(1, end) infinite",
+        "purpose": "Piscada em degraus da lâmpada ativa."
+      },
+      {
+        "name": "mask-reveal",
+        "value": "clip-path inset, 1–1.4s expo.out",
+        "purpose": "Entrada de campos, retrato, linhas do Futuro e caracteres de títulos Display."
+      },
+      {
+        "name": "scroll-scrub",
+        "value": "scrub 0.4–0.8",
+        "purpose": "Ações ligadas à rolagem: trilho horizontal, palavras acendendo, faixas correndo."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Sem Lenis, sem viradas, sem fixação; estado final direto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "760px"
+      },
+      {
+        "name": "nav",
+        "value": "1080px"
+      },
+      {
+        "name": "two-col",
+        "value": "860px–900px"
+      },
+      {
+        "name": "board-compact",
+        "value": "640px"
+      },
+      {
+        "name": "rows-stack",
+        "value": "520px"
+      },
+      {
+        "name": "narrow",
+        "value": "400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Placa branca com tinta preta para a ação principal (Falar com a JB).",
+      "html": "<a class=\"ds-btn\" href=\"#\">Falar com a JB<svg class=\"ds-btn-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 22px;background:var(--white,#fff);color:var(--black,#000);font:700 1rem/1 var(--font,Manrope,system-ui,sans-serif);text-decoration:none;border:0;border-radius:var(--radius,2px);cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-btn-arrow{width:18px;height:18px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#dbe8fb}.ds-btn:hover .ds-btn-arrow{transform:translateX(4px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--jb-sky,#17a1fe);outline-offset:3px}"
+    },
+    {
+      "name": "Botão compacto do cabeçalho",
+      "kind": "button",
+      "refersTo": "button-compact",
+      "description": "A mesma placa branca em 40px, usada no cabeçalho (Contato).",
+      "html": "<a class=\"ds-btn-sm\" href=\"#\">Contato</a>",
+      "css": ".ds-btn-sm{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--white,#fff);color:var(--black,#000);font:700 .9375rem/1 var(--font,Manrope,system-ui,sans-serif);text-decoration:none;border-radius:var(--radius,2px);transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-btn-sm:hover{background:#dbe8fb}.ds-btn-sm:focus-visible{outline:2px solid var(--jb-sky,#17a1fe);outline-offset:3px}"
+    },
+    {
+      "name": "Link de texto",
+      "kind": "custom",
+      "description": "Ação secundária ao lado do botão: 700, sublinhado de 1px, seta diagonal.",
+      "html": "<a class=\"ds-tlink\" href=\"#\">Ver os produtos<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></a>",
+      "css": ".ds-tlink{display:inline-flex;align-items:center;gap:8px;color:var(--ink,#fff);font:700 1.0625rem/1.6 var(--font,Manrope,system-ui,sans-serif);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}.ds-tlink svg{width:14px;height:14px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-tlink:hover svg{transform:translate(2px,-2px)}.ds-tlink:focus-visible{outline:2px solid var(--jb-sky,#17a1fe);outline-offset:3px}"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Links do cabeçalho; o ativo ganha sublinhado interno de 2px em Azul Lâmpada.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Produtos</a><a href=\"#\">Filosofia</a><a href=\"#\">Fundador</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;background:var(--ground,#040507);padding:8px}.ds-nav a{display:block;padding:10px 12px;font:500 .9375rem/1.6 var(--font,Manrope,system-ui,sans-serif);color:var(--ink-2,#b9c3d1);text-decoration:none;border-radius:2px;transition:color .2s}.ds-nav a:hover,.ds-nav a[aria-current=true]{color:#fff}.ds-nav a[aria-current=true]{box-shadow:inset 0 -2px 0 var(--jb-sky,#17a1fe)}.ds-nav a:focus-visible{outline:2px solid var(--jb-sky,#17a1fe);outline-offset:3px}"
+    },
+    {
+      "name": "Célula de virar",
+      "kind": "custom",
+      "refersTo": "flap-cell",
+      "description": "Assinatura: fileira de células com dobra ao meio; o caractere vira até assentar.",
+      "html": "<span class=\"ds-flap\" aria-hidden=\"true\"><span class=\"ds-cell\"><span>J</span></span><span class=\"ds-cell\"><span>B</span></span><span class=\"ds-cell\"><span> </span></span><span class=\"ds-cell\"><span>2</span></span><span class=\"ds-cell\"><span>6</span></span></span>",
+      "css": ".ds-flap{--w:48px;display:flex;gap:4px;font:700 calc(var(--w)*.9)/1 var(--font,Manrope,system-ui,sans-serif);text-transform:uppercase;color:#fff}.ds-cell{position:relative;display:grid;place-items:center;width:var(--w);aspect-ratio:.74;background:var(--cell,#0e1117);border-radius:2px;overflow:hidden}.ds-cell::before{content:'';position:absolute;inset:0 0 50% 0;background:var(--cell-top,#12161e)}.ds-cell::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:#000;z-index:2}.ds-cell span{position:relative;z-index:1}"
+    },
+    {
+      "name": "Lâmpada de status",
+      "kind": "chip",
+      "refersTo": "status-lamp",
+      "description": "Quadrado de 8px: cheio e piscando em degraus quando ativo, vazado quando em concepção; sempre com texto.",
+      "html": "<p class=\"ds-status\"><span class=\"ds-lamp\"></span>Em desenvolvimento</p><p class=\"ds-status\"><span class=\"ds-lamp ds-lamp--off\"></span>Em concepção</p>",
+      "css": ".ds-status{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:700 .8125rem/1.35 var(--font,Manrope,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2,#b9c3d1)}.ds-lamp{width:8px;height:8px;border-radius:1px;background:var(--jb-sky,#17a1fe);animation:ds-lamp 2.4s steps(1,end) infinite}.ds-lamp--off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-3,#8a95a6);animation:none}@keyframes ds-lamp{0%,86%{opacity:1}87%,93%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ds-lamp{animation:none}}"
+    },
+    {
+      "name": "Linha do quadro",
+      "kind": "card",
+      "refersTo": "board-row",
+      "description": "Linha PRODUTO / FUNÇÃO / STATUS separada por réguas; substitui cartões.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-bhead\"><span>Produto</span><span>Função</span><span>Status</span></div><a class=\"ds-brow\" href=\"#\"><b class=\"ds-code\">CADERLINK</b><span class=\"ds-role\">Agendamento online</span><span class=\"ds-st\"><i></i>Em desenvolvimento</span></a></div>",
+      "css": ".ds-board{font-family:var(--font,Manrope,system-ui,sans-serif);color:#fff}.ds-bhead,.ds-brow{display:grid;grid-template-columns:9rem 1fr 11rem;gap:24px;align-items:center;border-bottom:1px solid var(--rule,#1c222c)}.ds-bhead{padding-bottom:12px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3,#8a95a6)}.ds-brow{padding:16px 0;text-decoration:none;color:inherit;transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-brow:hover{background:#0a0d12}.ds-code{font-weight:700;letter-spacing:.04em}.ds-role{font-size:.9375rem;color:var(--ink-2,#b9c3d1);transition:color .2s}.ds-brow:hover .ds-role{color:#fff}.ds-st{display:flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ds-st i{width:8px;height:8px;border-radius:1px;background:var(--jb-sky,#17a1fe)}.ds-brow:focus-visible{outline:2px solid var(--jb-sky,#17a1fe);outline-offset:3px}"
+    },
+    {
+      "name": "Linha de contato no campo azul",
+      "kind": "custom",
+      "refersTo": "link-row-on-blue",
+      "description": "Rótulo / valor / seta sobre #004AAD, com réguas azuis; hover sublinha o valor.",
+      "html": "<div class=\"ds-blue\"><a class=\"ds-crow\" href=\"#\"><span class=\"ds-crl\">WhatsApp</span><span class=\"ds-crv\">(16) 99702-8420</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></a></div>",
+      "css": ".ds-blue{background:var(--jb-blue,#004aad);color:#fff;padding:8px 24px;font-family:var(--font,Manrope,system-ui,sans-serif)}.ds-crow{display:grid;grid-template-columns:9rem minmax(0,1fr) auto;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--blue-rule,#2a68c0);color:inherit;text-decoration:none}.ds-crl{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-ink-2,#d3e5ff)}.ds-crv{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ds-crow svg{width:22px;height:22px}.ds-crow:hover .ds-crv{text-decoration:underline}.ds-crow:focus-visible{outline:2px solid currentColor;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Quadro de Status",
+    "overview": "A JB Soluções se apresenta como um painel de partidas que nunca para de se atualizar: cada produto, competência e princípio é uma linha com nome, função e status verdadeiro. O chão é preto quase absoluto; sobre ele, células escuras com uma linha de dobra ao meio viram letra por letra até assentar na palavra certa. O resto da página é editorial e calmo: Manrope branca em caixa normal, réguas finas de 1px separando linhas como numa tabela, e muito ar entre seções.\n\nA cor trabalha por campos, não por enfeites. O preto é o painel; o Azul Primário (#004AAD) ocupa seções inteiras (Filosofia, Contato) como um segundo chão; uma folha branca impressa recebe o Fundador. O Azul Secundário é luz de painel: só acende o que está vivo. Não há sombras de profundidade, gradientes nem ícones decorativos; a única ornamentação é o próprio mecanismo do quadro.\n\nO movimento explica estado. Viradas curtas e em sequência anunciam que um valor mudou; seções fixadas fazem o quadro trocar a linha ativa conforme a rolagem; campos de cor entram por máscara. Com `prefers-reduced-motion`, tudo aparece no estado final, sem perder conteúdo.",
+    "keyCharacteristics": [
+      "Chão preto (#040507) com células de dobra ao meio como assinatura.",
+      "Manrope em toda a página; caixa-alta só dentro das células, nos status e nos rótulos de coluna.",
+      "Campos inteiros de cor: preto, azul oficial, folha branca.",
+      "Réguas de 1px e linhas de tabela no lugar de cartões.",
+      "Cantos de 2px, sem sombras, sem gradientes.",
+      "Azul Secundário reservado a indicadores vivos, foco e seleção."
+    ],
+    "rules": [
+      {
+        "name": "The Live Light Rule",
+        "body": "O Azul Lâmpada só marca o que está vivo ou em foco: lâmpadas ativas, ponto do relógio, navegação ativa, foco e seleção. Nunca em botões, títulos, ícones ou fundos.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whole Field Rule",
+        "body": "O Azul JB entra como campo inteiro de seção ou não entra. Nada de faixas, selos ou cartões azuis soltos sobre o preto.",
+        "section": "colors"
+      },
+      {
+        "name": "The Product Island Rule",
+        "body": "Um produto com marca própria pode tomar a sua seção inteira com a própria paleta, escopada no bloco; fora dele, só a paleta da JB.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cell Caps Rule",
+        "body": "Caixa-alta só dentro de células, status e rótulos de coluna. Títulos e texto editorial ficam em caixa normal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Column Header Rule",
+        "body": "Rótulo pequeno em caixa-alta só existe como cabeçalho de coluna ou rótulo de linha dentro de uma tabela/quadro. Nunca como sobretítulo acima de um título.",
+        "section": "typography"
+      },
+      {
+        "name": "The Row Not Card Rule",
+        "body": "Conteúdo repetido vira linha de quadro separada por réguas, nunca grade de cartões iguais.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Lift Rule",
+        "body": "Nada flutua. Estados se mostram por troca de cor, régua ou deslocamento horizontal, nunca por sombra.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Fold Line Rule",
+        "body": "Toda célula do quadro tem a dobra ao meio. Sem a dobra, é só um retângulo e não pertence ao sistema.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do usar o chão preto (#040507) como base e réguas de 1px (rule) para separar linhas.",
+      "Do colocar o Azul JB (#004AAD) como campo inteiro de seção, com as células e réguas azuis correspondentes.",
+      "Do reservar o Azul Lâmpada (#17A1FE) para lâmpadas ativas, ponto do relógio, navegação ativa, foco e seleção.",
+      "Do usar o botão primário branco com tinta preta, 52px de altura e cantos de 2px.",
+      "Do mostrar status com lâmpada + texto: ativa (cheia) para em desenvolvimento/contínuo, vazada para em concepção.",
+      "Do manter as células `aria-hidden` e o texto real disponível para leitores de tela.",
+      "Do entregar o estado final completo quando `prefers-reduced-motion` estiver ativo."
+    ],
+    "donts": [
+      "Don't usar o Azul Lâmpada em botões, títulos, ícones, fundos ou texto corrido.",
+      "Don't pôr sobretítulos (rótulos pequenos em caixa-alta) acima de títulos; rótulos só como cabeçalho de coluna ou de linha.",
+      "Don't usar sombras de profundidade, gradientes ou ícones decorativos; ícones são só setas e menu, traço 1.75 em grade de 24px.",
+      "Don't montar grades de cartões iguais; conteúdo repetido é linha de quadro.",
+      "Don't desenhar células sem a dobra ao meio nem arredondar além de 2px.",
+      "Don't distorcer, recolorir, contornar ou sombrear o monograma JB; sobre o preto ele aparece na versão branca oficial.",
+      "Don't levar a paleta de um produto para fora da sua ilha."
+    ]
+  }
+}

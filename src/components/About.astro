@@ -1,0 +1,135 @@
+---
+import { pillars } from '../data/site';
+const statement =
+  'A JB Soluções é uma empresa de tecnologia que idealiza, desenvolve e evolui os próprios produtos. Criamos SaaS, automações e soluções digitais que tiram atrito do caminho: menos tarefa repetida, processos mais claros e mais tempo para o que importa.';
+const words = statement.split(' ');
+---
+
+<section class="section about" id="sobre" aria-labelledby="sobre-title">
+  <div class="wrap about-grid">
+    <h2 id="sobre-title" class="about-title">Uma empresa de produto.</h2>
+    <div class="about-body">
+      <p class="about-statement" data-scrub-words>
+        {words.map((w) => <span class="w">{w} </span>)}
+      </p>
+      <div class="about-cols">
+        <p>
+          Cada produto nasce de um problema real, observado de perto, e continua evoluindo depois de entrar no ar. A gente
+          constrói, mede, aprende e refina.
+        </p>
+        <p>
+          A tecnologia é o instrumento. O resultado que interessa é um dia a dia mais simples, mais produtivo e mais seguro
+          para quem usa.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" data-strip>
+    <h3 class="sr-only">Pilares da JB Soluções</h3>
+    <ul class="strip-track" data-strip-track>
+      {
+        pillars.map((p) => (
+          <li>
+            <span class="lamp" data-state="ativo" aria-hidden="true" />
+            {p}
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="strip-track" aria-hidden="true" data-strip-track>
+      {
+        pillars.map((p) => (
+          <li>
+            <span class="lamp" data-state="ativo" />
+            {p}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-bottom: 0;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(32px, 5vw, 80px);
+  }
+  .about-title {
+    font-size: var(--fs-h3);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--white);
+    padding-top: 0.6em;
+    border-top: 1px solid var(--rule);
+    align-self: start;
+  }
+  .about-statement {
+    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+  .about-statement .w {
+    color: var(--white);
+  }
+  :global(.js-motion) .about-statement .w {
+    color: #59626f;
+  }
+  .about-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: clamp(48px, 6vw, 88px);
+    max-width: 52rem;
+    color: var(--ink-2);
+  }
+
+  .strip {
+    display: flex;
+    margin-top: var(--section);
+    border-block: 1px solid var(--rule);
+    overflow: hidden;
+    padding-block: 22px;
+  }
+  .strip-track {
+    display: flex;
+    flex: none;
+    gap: 56px;
+    padding-right: 56px;
+    will-change: transform;
+  }
+  .strip-track li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .about-grid,
+    .about-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip {
+      flex-wrap: wrap;
+    }
+    .strip-track {
+      flex-wrap: wrap;
+      gap: 16px 40px;
+      padding-inline: var(--gutter);
+    }
+    .strip-track[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

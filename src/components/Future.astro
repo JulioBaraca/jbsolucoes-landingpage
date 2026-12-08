@@ -1,0 +1,131 @@
+---
+import { future } from '../data/site';
+---
+
+<section class="section future" id="futuro" aria-labelledby="futuro-title">
+  <div class="future-marquee" aria-hidden="true">
+    <p class="future-line" data-future-line>
+      Evolução contínua <span class="dot"></span> Evolução contínua <span class="dot"></span> Evolução contínua
+      <span class="dot"></span> Evolução contínua
+    </p>
+  </div>
+
+  <div class="wrap future-grid">
+    <div>
+      <h2 id="futuro-title" class="future-title">O que vem a seguir</h2>
+      <p class="future-intro">
+        A JB quer ampliar o seu ecossistema de produtos, explorar novas tecnologias e criar soluções cada vez mais
+        eficientes, acessíveis e intuitivas. Sem promessa de data: com trabalho contínuo.
+      </p>
+    </div>
+
+    <div class="future-board">
+      <div class="future-head col-label" aria-hidden="true">
+        <span>Direção</span>
+        <span>Situação</span>
+      </div>
+      <ul>
+        {
+          future.map((f) => (
+            <li class="future-row" data-future-row>
+              <span class="future-label">{f.label}</span>
+              <span class="future-status">
+                <span class="lamp" data-state={f.status === 'Em construção' || f.status === 'Contínuo' ? 'ativo' : 'concepcao'} aria-hidden="true" />
+                {f.status}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .future {
+    overflow: hidden;
+  }
+  .future-marquee {
+    margin-bottom: clamp(56px, 8vw, 120px);
+  }
+  .future-line {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    white-space: nowrap;
+    font-size: clamp(3.5rem, 11vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--white);
+    will-change: transform;
+  }
+  .future-line .dot {
+    display: inline-block;
+    width: 0.22em;
+    height: 0.22em;
+    background: var(--jb-blue);
+    border-radius: 1px;
+    flex: none;
+  }
+  .future-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 112px);
+  }
+  .future-title {
+    font-size: var(--fs-h2);
+  }
+  .future-intro {
+    margin-top: 24px;
+    max-width: 36ch;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .future-head,
+  .future-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 24px;
+    align-items: center;
+  }
+  .future-head {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .future-row {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .future-label {
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .future-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+  @media (max-width: 900px) {
+    .future-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .future-head {
+      display: none;
+    }
+    .future-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

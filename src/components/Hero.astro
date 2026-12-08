@@ -1,0 +1,233 @@
+---
+import Flap from './Flap.astro';
+import Icon from './Icon.astro';
+import { board, heroWords } from '../data/site';
+import { cellCount } from '../scripts/lib/flap';
+
+const cells = cellCount(heroWords);
+const finalWord = heroWords[heroWords.length - 1] ?? 'PRODUTOS';
+const codeCells = cellCount(board.map((b) => b.code));
+---
+
+<section class="hero" id="topo" aria-labelledby="hero-title">
+  <div class="wrap hero-wrap">
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-line" data-hero-line>Transformamos ideias em</span>
+      <span class="sr-only">produtos digitais.</span>
+      <Flap text={finalWord} cells={cells} words={heroWords} class="hero-flap" id="hero-flap" />
+    </h1>
+
+    <div class="hero-foot">
+      <div class="hero-copy">
+        <p class="hero-lead">
+          A JB Soluções idealiza, desenvolve e evolui os próprios produtos SaaS e automações. Tecnologia que simplifica o dia
+          a dia de pessoas e empresas.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--white" href="#contato">
+            Falar com a JB
+            <Icon name="arrow-right" class="btn-arrow" />
+          </a>
+          <a class="text-link" href="#produtos">Ver os produtos</a>
+        </div>
+      </div>
+
+      <div class="board" data-board>
+        <h2 class="sr-only">Quadro de produtos da JB Soluções</h2>
+        <div class="board-head col-label" aria-hidden="true">
+          <span>Produto</span>
+          <span>Função</span>
+          <span>Status</span>
+        </div>
+        <ol class="board-rows">
+          {
+            board.map((row) => (
+              <li>
+                <a class="board-row" href={row.href} data-board-row>
+                  <span class="board-code">
+                    <Flap text={row.code} cells={codeCells} class="flap--sm" />
+                    <span class="sr-only">{row.name}:</span>
+                  </span>
+                  <span class="board-role">{row.role}</span>
+                  <span class="board-status">
+                    <span class="lamp" data-state={row.state} aria-hidden="true" />
+                    <span>
+                      <b>{row.status}</b>
+                      <span class="board-detail">{row.detail}</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + clamp(40px, 7vh, 88px));
+    padding-bottom: clamp(56px, 9vh, 112px);
+    min-height: 100svh;
+    display: flex;
+    align-items: stretch;
+  }
+  .hero-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(40px, 7vh, 80px);
+  }
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2vh, 24px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+  .hero-line {
+    font-size: clamp(2rem, 5.2vw, 4.75rem);
+    line-height: 1;
+    color: var(--ink);
+  }
+  :global(.hero-flap) {
+    --cell-w: min(calc((min(100vw, var(--max)) - 2 * var(--gutter) - 9 * var(--cell-gap)) / 10), 17svh);
+    --cell-gap: clamp(2px, 0.35vw, 5px);
+    font-size: calc(var(--cell-w) * 0.84);
+    font-weight: 700;
+  }
+
+  .hero-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: end;
+  }
+  .hero-lead {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 32px;
+  }
+
+  /* Quadro */
+  .board-head,
+  .board-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) minmax(0, 13.5rem);
+    gap: 24px;
+    align-items: center;
+  }
+  .board-head {
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .board-head span:first-child {
+    width: calc(9 * 22px + 8 * 2px);
+  }
+  .board-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-out);
+  }
+  .board-row:hover {
+    background: #0a0d12;
+  }
+  .board-row:hover .board-role {
+    color: var(--white);
+  }
+  :global(.flap--sm) {
+    --cell-w: 22px;
+    --cell-gap: 2px;
+    font-size: 17px;
+  }
+  .board-role {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+    transition: color 0.2s;
+  }
+  .board-status {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .board-status .lamp {
+    transform: translateY(-1px);
+  }
+  .board-status b {
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8125rem;
+  }
+  .board-detail {
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 1080px) {
+    .hero-foot {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      min-height: auto;
+    }
+    .board-head {
+      display: none;
+    }
+    .hero-foot > * {
+      min-width: 0;
+    }
+    .board-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'code status' 'role role';
+      gap: 10px 16px;
+      padding: 18px 0;
+    }
+    .board-code {
+      grid-area: code;
+    }
+    .board-role {
+      grid-area: role;
+    }
+    .board-status {
+      grid-area: status;
+      justify-self: end;
+    }
+    .board-detail {
+      display: none;
+    }
+    :global(.flap--sm) {
+      --cell-w: 18px;
+      font-size: 14px;
+    }
+    .board-rows {
+      border-top: 1px solid var(--rule);
+    }
+  }
+  @media (max-width: 400px) {
+    .board-row {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'code' 'role' 'status';
+    }
+    .board-status {
+      justify-self: start;
+    }
+  }
+</style>

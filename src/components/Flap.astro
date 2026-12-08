@@ -1,0 +1,30 @@
+---
+import { padCells } from '../scripts/lib/flap';
+// Fileira de células do painel. Puramente visual (aria-hidden): o texto acessível vem de fora.
+interface Props {
+  text: string;
+  cells?: number;
+  words?: readonly string[];
+  class?: string;
+  id?: string;
+}
+const { text, cells, words, class: className, id } = Astro.props;
+const count = cells ?? Array.from(text).length;
+const chars = padCells(text, count);
+---
+
+<span
+  class:list={['flap', className]}
+  id={id}
+  aria-hidden="true"
+  data-flap={text}
+  data-words={words ? words.join('|') : undefined}
+>
+  {
+    chars.map((c) => (
+      <span class="cell">
+        <span class="ch">{c === ' ' ? ' ' : c}</span>
+      </span>
+    ))
+  }
+</span>

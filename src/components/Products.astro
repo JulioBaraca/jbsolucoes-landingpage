@@ -1,0 +1,377 @@
+---
+import { Picture } from 'astro:assets';
+import Flap from './Flap.astro';
+import Icon from './Icon.astro';
+import reserva from '../assets/img/caderlink-reserva-confirmada.png';
+import painel from '../assets/img/caderlink-painel-agenda.png';
+import pagina from '../assets/img/caderlink-pagina-reserva.png';
+import symbolRaw from '../assets/img/caderlink-symbol.svg?raw';
+
+const caderlinkUrl = 'https://cader-link.vercel.app';
+---
+
+<section class="products" id="produtos" aria-labelledby="produtos-title">
+  <div class="wrap products-head">
+    <h2 id="produtos-title">Produtos</h2>
+    <p>
+      Produtos próprios, construídos e mantidos pela JB. Cada um com a sua marca, o seu problema para resolver e o seu
+      status real.
+    </p>
+  </div>
+
+  <article class="cl" id="caderlink" aria-labelledby="caderlink-title" data-cl>
+    <div class="cl-track" data-cl-track>
+      <div class="cl-panel cl-intro">
+        <div class="cl-brand">
+          <span class="cl-symbol" set:html={symbolRaw} aria-hidden="true" />
+          <h3 id="caderlink-title">CaderLink</h3>
+        </div>
+        <p class="cl-status">
+          <span class="lamp" data-state="ativo" aria-hidden="true"></span>
+          <span><b>Em desenvolvimento</b> · demonstração pública disponível</span>
+        </p>
+        <p class="cl-pitch">Agendamento online para quem atende com hora marcada.</p>
+        <dl class="cl-facts">
+          <div>
+            <dt>O problema</dt>
+            <dd>
+              Marcar horário por mensagem vira uma conversa de idas e vindas, e a agenda fica espalhada pelo celular de
+              cada profissional.
+            </dd>
+          </div>
+          <div>
+            <dt>A proposta</dt>
+            <dd>
+              O estabelecimento compartilha um link. O cliente escolhe profissional, serviço e horário e confirma com
+              nome e WhatsApp, sem criar conta.
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="cl-panel cl-shot cl-shot--phone">
+        <Picture
+          src={reserva}
+          formats={['avif', 'webp']}
+          widths={[280, 560]}
+          sizes="(min-width: 1024px) 300px, 62vw"
+          alt="Tela do CaderLink no celular: horário confirmado na Barbearia Demo, quinta-feira às 17:00, corte de cabelo com Rafael Souza."
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>O cliente reserva pelo celular, sem criar conta.</figcaption>
+      </figure>
+
+      <figure class="cl-panel cl-shot cl-shot--panel">
+        <Picture
+          src={painel}
+          formats={['avif', 'webp']}
+          widths={[640, 1292]}
+          sizes="(min-width: 1024px) 600px, 90vw"
+          alt="Painel do CaderLink com a agenda de quinta-feira filtrada pelo profissional Rafael Souza: horários, serviços, valores e status de cada atendimento."
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>A reserva cai na agenda do profissional, no painel da equipe.</figcaption>
+      </figure>
+
+      <div class="cl-panel cl-close">
+        <figure class="cl-shot cl-shot--phone cl-shot--small">
+          <Picture
+            src={pagina}
+            formats={['avif', 'webp']}
+            widths={[240, 562]}
+            sizes="(min-width: 1024px) 240px, 50vw"
+            alt="Página de reserva da Barbearia Demo com a cor da marca do estabelecimento e a lista de serviços com duração e preço."
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="cl-close-copy">
+          <ul class="cl-list">
+            <li>A disponibilidade respeita a duração real de cada serviço, o expediente e as folgas.</li>
+            <li>O banco de dados impede que duas reservas ocupem o mesmo horário.</li>
+            <li>A página de reserva leva o logo e a cor do estabelecimento.</li>
+          </ul>
+          <a class="btn btn--mint" href={caderlinkUrl} target="_blank" rel="noopener noreferrer">
+            Conhecer o CaderLink
+            <Icon name="arrow-up-right" class="btn-arrow" />
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+          <p class="cl-note">Telas reais do produto, com dados fictícios da Barbearia Demo.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="lz wrap" id="liganza" aria-labelledby="liganza-title">
+    <div class="lz-row">
+      <h3 id="liganza-title" class="lz-name">
+        <Flap text="LIGANZA" class="lz-flap" />
+        <span class="sr-only">Liganza</span>
+      </h3>
+      <p class="lz-status">
+        <span class="lamp" data-state="concepcao" aria-hidden="true"></span>
+        <b>Em concepção</b>
+      </p>
+    </div>
+    <p class="lz-text">
+      O próximo produto da JB está em concepção. Os detalhes chegam aqui quando houver algo concreto para mostrar.
+    </p>
+  </article>
+</section>
+
+<style>
+  .products {
+    padding-top: var(--section);
+    padding-bottom: var(--section);
+  }
+  .products-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: end;
+    margin-bottom: clamp(48px, 7vw, 96px);
+  }
+  .products-head h2 {
+    font-size: clamp(3rem, 8.4vw, 7.5rem);
+    white-space: nowrap;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+  .products-head p {
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  /* CaderLink: a página assume a marca do produto (verde-petróleo e menta da paleta do CaderLink). */
+  .cl {
+    --cl-deep: #173b36;
+    --cl-green: #146d62;
+    --cl-mint: #a6e3cb;
+    --cl-ink-2: #c3dcd4;
+    background: var(--cl-deep);
+    color: #fff;
+    overflow: hidden;
+    color-scheme: dark;
+  }
+  .cl :focus-visible {
+    outline-color: var(--cl-mint);
+  }
+  .cl-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 6vw, 80px);
+    padding: clamp(56px, 8vw, 112px) var(--gutter);
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .cl-intro {
+    grid-column: 1 / -1;
+  }
+  .cl-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .cl-symbol {
+    display: block;
+    width: clamp(44px, 5vw, 64px);
+    padding: 10px;
+    background: #fff;
+    border-radius: var(--radius);
+  }
+  .cl-symbol :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .cl-brand h3 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    letter-spacing: -0.045em;
+  }
+  .cl-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    font-size: 0.9375rem;
+    color: var(--cl-ink-2);
+  }
+  .cl-status b {
+    color: #fff;
+  }
+  .cl-status .lamp {
+    background: var(--cl-mint);
+  }
+  .cl-pitch {
+    margin-top: 28px;
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+  }
+  .cl-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+    max-width: 52rem;
+  }
+  .cl-facts dt {
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cl-mint);
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2c5650;
+    margin-bottom: 12px;
+  }
+  .cl-facts dd {
+    margin: 0;
+    color: var(--cl-ink-2);
+  }
+
+  .cl-shot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .cl-shot :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .cl-shot--phone :global(img) {
+    width: min(300px, 62vw);
+    border-radius: 13% / 6.2%;
+  }
+  .cl-shot--small :global(img) {
+    width: min(240px, 50vw);
+  }
+  .cl-shot--panel :global(img) {
+    max-width: 600px;
+    border-radius: 16px;
+  }
+  .cl-shot figcaption {
+    font-size: 0.9375rem;
+    color: var(--cl-ink-2);
+    text-align: center;
+    max-width: 30ch;
+  }
+  .cl-close {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .cl-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid #2c5650;
+    margin-bottom: 36px;
+    max-width: 34rem;
+  }
+  .cl-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid #2c5650;
+    color: var(--cl-ink-2);
+  }
+  .btn--mint {
+    --btn-bg: var(--cl-mint);
+    --btn-ink: #0f2c28;
+  }
+  .btn--mint:hover {
+    --btn-bg: #c4eedc;
+  }
+  .cl-note {
+    margin-top: 20px;
+    font-size: var(--fs-small);
+    color: var(--cl-ink-2);
+  }
+
+  /* Modo horizontal (desktop com movimento): o trilho corre de lado enquanto a seção fica fixada. */
+  :global(.cl.is-horizontal) .cl-track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: max-content;
+    max-width: none;
+    height: 100svh;
+    padding: calc(var(--header-h) + 40px) var(--gutter) 48px;
+    gap: clamp(64px, 7vw, 128px);
+  }
+  :global(.cl.is-horizontal) .cl-intro {
+    width: min(44vw, 640px);
+  }
+  :global(.cl.is-horizontal) .cl-close {
+    width: min(64vw, 920px);
+    padding-right: 6vw;
+  }
+  :global(.cl.is-horizontal) .cl-shot--phone :global(img) {
+    width: auto;
+    height: min(62svh, 640px);
+  }
+  :global(.cl.is-horizontal) .cl-shot--small :global(img) {
+    height: min(50svh, 520px);
+  }
+  :global(.cl.is-horizontal) .cl-shot--panel :global(img) {
+    width: auto;
+    max-width: none;
+    height: min(66svh, 700px);
+  }
+
+  /* Liganza */
+  .lz {
+    margin-top: clamp(72px, 10vw, 144px);
+  }
+  .lz-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  :global(.lz-flap) {
+    --cell-w: clamp(40px, 7vw, 96px);
+    --cell-gap: clamp(3px, 0.4vw, 5px);
+    font-size: calc(var(--cell-w) * 0.9);
+  }
+  .lz-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .lz-text {
+    margin-top: 28px;
+    max-width: 46ch;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .products-head,
+    .cl-facts {
+      grid-template-columns: 1fr;
+    }
+    .cl-track {
+      grid-template-columns: 1fr;
+    }
+    .cl-close {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cl-close .cl-shot {
+      align-self: center;
+    }
+  }
+</style>

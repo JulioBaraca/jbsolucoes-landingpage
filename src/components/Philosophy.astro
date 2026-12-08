@@ -1,0 +1,130 @@
+---
+import Flap from './Flap.astro';
+import { principles } from '../data/site';
+import { cellCount } from '../scripts/lib/flap';
+const cells = cellCount(principles.map((p) => p.key));
+const first = principles[0];
+---
+
+<section class="philo on-blue" id="filosofia" aria-labelledby="filosofia-title" data-philo>
+  <div class="philo-stage wrap" data-philo-stage>
+    <div class="philo-top">
+      <h2 id="filosofia-title" class="philo-title">Nossa filosofia</h2>
+      <ol class="philo-progress" aria-hidden="true">
+        {principles.map((_, i) => <li data-philo-dot={i} class:list={{ 'is-on': i === 0 }} />)}
+      </ol>
+    </div>
+
+    <div class="philo-flap-wrap" aria-hidden="true">
+      <Flap text={first.key} cells={cells} class="philo-flap" id="philo-flap" />
+    </div>
+
+    <ol class="philo-list" data-philo-list>
+      {
+        principles.map((p, i) => (
+          <li class="philo-item" data-philo-item={i} data-key={p.key}>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .philo {
+    position: relative;
+  }
+  .philo-stage {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 6vh, 72px);
+    padding-block: var(--section);
+  }
+  .philo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--blue-rule);
+  }
+  .philo-title {
+    font-size: var(--fs-h3);
+    letter-spacing: -0.02em;
+  }
+  .philo-progress {
+    display: none;
+    gap: 6px;
+  }
+  .philo-progress li {
+    width: 40px;
+    height: 3px;
+    background: var(--blue-rule);
+    transition: background-color 0.3s;
+  }
+  .philo-progress li.is-on {
+    background: #fff;
+  }
+  :global(.philo-flap) {
+    --cell-w: min(calc((100vw - 2 * var(--gutter) - 10 * var(--cell-gap)) / 11), 100px);
+    --cell-gap: clamp(2px, 0.35vw, 5px);
+    font-size: calc(var(--cell-w) * 0.9);
+  }
+  .philo-flap-wrap {
+    display: none;
+  }
+
+  .philo-list {
+    display: grid;
+  }
+  .philo-item {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 16px clamp(32px, 5vw, 96px);
+    align-items: baseline;
+    padding-block: clamp(28px, 4vw, 48px);
+    border-bottom: 1px solid var(--blue-rule);
+  }
+  .philo-item h3 {
+    font-size: clamp(2rem, 4.4vw, 4rem);
+    letter-spacing: -0.04em;
+  }
+  .philo-item p {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--blue-ink-2);
+    max-width: 36ch;
+  }
+
+  /* Modo fixado (com movimento): um princípio por vez, o painel vira a palavra-chave. */
+  :global(.philo.is-pinned) .philo-stage {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + clamp(32px, 6vh, 72px));
+    padding-bottom: clamp(40px, 7vh, 80px);
+    justify-content: space-between;
+  }
+  :global(.philo.is-pinned) .philo-progress,
+  :global(.philo.is-pinned) .philo-flap-wrap {
+    display: flex;
+  }
+  :global(.philo.is-pinned) .philo-list {
+    grid-template-areas: 'stack';
+  }
+  :global(.philo.is-pinned) .philo-item {
+    grid-area: stack;
+    border-bottom: 0;
+    padding-block: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  :global(.philo.is-pinned) .philo-item.is-active {
+    clip-path: inset(0 0 0 0);
+  }
+
+  @media (max-width: 860px) {
+    .philo-item {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
