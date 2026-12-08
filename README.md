@@ -6,7 +6,7 @@ Versão 2.0 (2026-12-08). Site de uma página construído com **Astro** (saída 
 
 A empresa apresentada como um painel vivo: cada produto, competência e princípio é uma linha com nome, função e status verdadeiro, e o painel não para de se atualizar.
 
-- **Cores (oficiais):** chão preto, campos inteiros em Azul Primário `#004AAD` (Filosofia, Contato), Azul Secundário `#17A1FE` só para indicadores vivos, ação primária e foco; folha branca na seção do fundador. O CaderLink aparece com a paleta da marca dele (verde-petróleo e menta).
+- **Cores (oficiais):** chão preto, campos inteiros em Azul Primário `#004AAD` (Filosofia, Contato), Azul Secundário `#17A1FE` só para indicadores vivos, foco e seleção (a ação primária é branca com texto preto); folha branca na seção do fundador. O CaderLink aparece com a paleta da marca dele (verde-petróleo e menta).
 - **Tipo (oficial):** Manrope variável, auto-hospedada (`public/fonts/`), com fallback de métricas ajustadas para não haver salto de layout.
 - **Assinatura:** a célula com dobra ao meio (`src/components/Flap.astro`) que "vira" caractere por caractere, como um painel split-flap.
 - **Logotipo:** monograma oficial inline (`src/components/Logo.astro`, caminhos idênticos a `final/JBSolucoes_Logo.svg`), versão branca sobre fundos escuros e azuis, conforme o guia de marca.
@@ -24,7 +24,7 @@ Cada seção tem um movimento próprio, todos desligados com `prefers-reduced-mo
 | O que desenvolvemos | Painel fixo cujo código (SAAS, WEB, IA…) vira conforme a linha ativa |
 | Produtos | Título sobe de dentro de máscara (SplitText); CaderLink fixado com trilho horizontal e telas que crescem ao chegar ao centro (desktop); revelação por máscara no celular; LIGANZA vira ao entrar |
 | Filosofia | O campo azul se abre (clip-path) e fica fixado; quatro princípios em sequência com a palavra-chave virando no painel |
-| Fundador | Foto revelada de baixo para cima + paralaxe dentro da moldura; cargo vira em células |
+| Fundador | Foto revelada de baixo para cima + paralaxe dentro da moldura |
 | Futuro | "Evolução contínua" corre de lado com a rolagem; linhas se desenham da esquerda |
 | Contato | O e-mail embaralha e se reorganiza no hover/foco |
 | Rodapé | Assinatura "JB SOLUÇÕES" vira ao chegar |
