@@ -51,9 +51,9 @@ export const board = [
     name: 'jbsolucoesti.com',
     role: 'A presença da JB, construída como produto',
     status: 'No ar',
-    detail: 'Versão 2.0',
+    detail: 'jbsolucoesti.com',
     state: 'ativo' as BoardStatus,
-    href: '#versoes',
+    href: '#sobre',
   },
 ] as const;
 
@@ -144,10 +144,4 @@ export const future = [
   { label: 'Automações inteligentes que tiram trabalho repetitivo do caminho', status: 'Em estudo' },
   { label: 'Novas tecnologias, adotadas quando resolvem algo de verdade', status: 'Em exploração' },
   { label: 'Soluções cada vez mais acessíveis, eficientes e intuitivas', status: 'Contínuo' },
-] as const;
-
-/** Registro de versões do próprio site (datas reais do repositório). */
-export const versions = [
-  { version: '2.0', date: '2026-12-08', label: 'Novo site institucional' },
-  { version: '1.0', date: '2026-12-06', label: 'Primeira versão no ar' },
 ] as const;

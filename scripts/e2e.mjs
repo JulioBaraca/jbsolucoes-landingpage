@@ -89,7 +89,7 @@ async function scrollThrough(page) {
   const flap = await page.locator('#hero-flap').getAttribute('data-flap');
   check(flap === 'PRODUTOS', `painel do título assenta em PRODUTOS (atual: ${flap})`);
 
-  for (const id of ['sobre', 'competencias', 'produtos', 'caderlink', 'liganza', 'filosofia', 'fundador', 'futuro', 'contato', 'versoes']) {
+  for (const id of ['sobre', 'competencias', 'produtos', 'caderlink', 'liganza', 'filosofia', 'fundador', 'futuro', 'contato']) {
     check((await page.locator(`#${id}`).count()) === 1, `seção #${id} existe`);
   }
   const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
